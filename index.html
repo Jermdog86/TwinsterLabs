@@ -1,0 +1,446 @@
+@ -0,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Twinster Labs | Build in Public</title>
+  <meta name="description" content="Twinster Labs by Twinster Enterprises LLC. Building practical apps, services, and media systems in public." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f7f4;
+      --bg-2: #e9efe8;
+      --card: #ffffff;
+      --ink: #111418;
+      --muted: #5a646d;
+      --line: #d7dfd6;
+      --cyan: #07c7d4;
+      --orange: #ff7a00;
+      --green: #1d9b5f;
+      --shadow: 0 14px 36px rgba(17, 20, 24, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "IBM Plex Sans", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 700px at 10% -10%, #d4f7fa 0%, transparent 60%),
+        radial-gradient(900px 500px at 90% 10%, #ffe7cc 0%, transparent 58%),
+        linear-gradient(180deg, var(--bg), var(--bg-2));
+      line-height: 1.45;
+    }
+
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.18;
+      background-image:
+        linear-gradient(to right, rgba(17,20,24,0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17,20,24,0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 95%);
+      z-index: 0;
+    }
+
+    .wrap {
+      width: min(1120px, 92vw);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .tag {
+      color: var(--muted);
+      font-size: 0.92rem;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.65);
+      backdrop-filter: blur(6px);
+    }
+
+    .hero {
+      margin-top: 18px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(140deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+      box-shadow: var(--shadow);
+      padding: clamp(24px, 5vw, 52px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero:before {
+      content: "";
+      position: absolute;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(7,199,212,0.24), transparent 65%);
+      right: -140px;
+      top: -150px;
+    }
+
+    h1, h2, h3 {
+      font-family: "Space Grotesk", sans-serif;
+      margin: 0 0 12px;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    h1 { font-size: clamp(2rem, 5.3vw, 4rem); max-width: 13ch; }
+    h2 { font-size: clamp(1.4rem, 2.7vw, 2rem); }
+    h3 { font-size: 1.05rem; margin-bottom: 10px; }
+
+    .lead {
+      color: var(--muted);
+      max-width: 64ch;
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      margin-bottom: 24px;
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      text-decoration: none;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s transform, 0.2s background;
+      background: #fff;
+    }
+
+    .btn.primary {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn.primary:hover { background: #000; }
+
+    .status-strip {
+      margin-top: 26px;
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .status {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 72px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      padding: 5px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      border: 1px solid;
+    }
+
+    .pill.soon { color: #8a4b00; border-color: #f4c58d; background: #fff4e8; }
+    .pill.open { color: #0f6b40; border-color: #9fdbbe; background: #eafff2; }
+
+    main {
+      padding: 26px 0 60px;
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .muted { color: var(--muted); }
+    .mini { font-size: 0.9rem; }
+
+    .list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--ink);
+    }
+
+    .map {
+      margin-top: 12px;
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+      background: #fcfdfc;
+    }
+
+    .map-step {
+      border: 1px solid var(--line);
+      padding: 10px;
+      border-radius: 10px;
+      background: #fff;
+      font-size: 0.92rem;
+    }
+
+    .progress-row {
+      margin: 12px 0;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+    }
+
+    .bar {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: #edf1ee;
+      overflow: hidden;
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--cyan), var(--orange));
+      border-radius: inherit;
+      transition: width 1.2s ease;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .kpi {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      background: #fff;
+    }
+
+    .kpi b { font-family: "Space Grotesk", sans-serif; font-size: 1.3rem; display: block; }
+
+    .roadmap {
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .phase {
+      border-left: 4px solid var(--cyan);
+      background: #f8fbfb;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    footer {
+      margin-top: 4px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255,255,255,0.72);
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(12px);
+      animation: rise 0.6s ease forwards;
+    }
+
+    .fade-up:nth-child(2) { animation-delay: 0.08s; }
+    .fade-up:nth-child(3) { animation-delay: 0.16s; }
+    .fade-up:nth-child(4) { animation-delay: 0.24s; }
+
+    @keyframes rise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 940px) {
+      main { grid-template-columns: 1fr; }
+      .status-strip { grid-template-columns: 1fr; }
+      .kpis { grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .kpis { grid-template-columns: 1fr; }
+      .tag { display: none; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-overlay"></div>
+  <div class="wrap">
+    <header>
+      <div class="brand">Twinster Labs</div>
+      <div class="tag">A division of Twinster Enterprises LLC</div>
+    </header>
+
+    <section class="hero fade-up">
+      <h1>Building practical apps, systems, and creator-led tools in public.</h1>
+      <p class="lead">
+        Twinster Labs is your innovation hub for products, service experiments, and educational content.
+        This page is both a public mission statement and your founder control center.
+      </p>
+      <div class="row">
+        <a class="btn primary" href="#">Follow Progress</a>
+        <a class="btn" href="#">Contact Twinster Labs</a>
+      </div>
+
+      <div class="status-strip">
+        <div class="status">
+          <div>
+            <strong>YouTube Channel</strong><br>
+            <span class="mini muted">Content and branding in progress</span>
+          </div>
+          <span class="pill soon">Coming Soon</span>
+        </div>
+        <div class="status">
+          <div>
+            <strong>Public Apps</strong><br>
+            <span class="mini muted">MVPs under active build</span>
+          </div>
+          <span class="pill soon">In Development</span>
+        </div>
+        <div class="status">
+          <div>
+            <strong>Services</strong><br>
+            <span class="mini muted">Early conversations open</span>
+          </div>
+          <span class="pill open">Open</span>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <section class="card fade-up">
+        <h2>What Twinster Labs Is</h2>
+        <p class="muted">
+          Twinster Labs converts ideas into working products and useful workflows.
+          The lab sits under Twinster Enterprises LLC and serves as a launchpad for tools, service offers, and creator education.
+        </p>
+
+        <div class="map">
+          <div class="map-step"><strong>Twinster Enterprises LLC</strong> owns and governs operations.</div>
+          <div class="map-step"><strong>Twinster Labs</strong> runs product development and public build updates.</div>
+          <div class="map-step"><strong>Outputs</strong>: apps, service engagements, and YouTube education.</div>
+        </div>
+
+        <h3 style="margin-top:14px;">Roadmap</h3>
+        <div class="roadmap">
+          <div class="phase"><strong>Phase 1:</strong> Brand + landing page + weekly updates</div>
+          <div class="phase"><strong>Phase 2:</strong> First app MVP launch</div>
+          <div class="phase"><strong>Phase 3:</strong> YouTube channel launch with build logs</div>
+          <div class="phase"><strong>Phase 4:</strong> Service packages and case studies</div>
+        </div>
+      </section>
+
+      <aside class="card fade-up">
+        <h2>Founder Check-In</h2>
+        <p class="mini muted">Updated weekly every Monday</p>
+
+        <h3>This Week Focus</h3>
+        <ul class="list">
+          <li>Finalize landing copy and publish</li>
+          <li>Prepare first app requirements</li>
+          <li>Create YouTube channel visual identity</li>
+        </ul>
+
+        <h3>Current Blockers</h3>
+        <ul class="list">
+          <li>Channel not fully set up yet</li>
+          <li>App list still being defined</li>
+        </ul>
+
+        <div class="progress-row">
+          <div class="progress-label"><span>Brand Foundation</span><span>70%</span></div>
+          <div class="bar"><span data-width="70%"></span></div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label"><span>App Pipeline</span><span>35%</span></div>
+          <div class="bar"><span data-width="35%"></span></div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label"><span>YouTube Launch Prep</span><span>20%</span></div>
+          <div class="bar"><span data-width="20%"></span></div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi"><b>3</b><span class="mini muted">Projects Active</span></div>
+          <div class="kpi"><b>12</b><span class="mini muted">Tasks This Week</span></div>
+          <div class="kpi"><b id="nextDate">Jun 14</b><span class="mini muted">Next Milestone</span></div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="fade-up">
+      <div>
+        <strong>Twinster Labs</strong><br>
+        <span class="mini muted">Building in public with clarity, consistency, and momentum.</span>
+      </div>
+      <div class="row">
+        <a class="btn" href="#">Email</a>
+        <a class="btn" href="#">Updates</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll(".bar > span").forEach((bar, i) => {
+      setTimeout(() => {
+        bar.style.width = bar.getAttribute("data-width");
+      }, 280 + i * 180);
+    });
+  </script>
+</body>
+</html>
